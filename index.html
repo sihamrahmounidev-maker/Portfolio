@@ -18,19 +18,19 @@
 <body>
 
     <header class="header">
-    <nav class="container navbar" aria-label="Navigation principale">
-        <a href="#accueil" class="logo">SR.</a>
+        <nav class="container navbar" aria-label="Navigation principale">
+            <a href="#accueil" class="logo">SR.</a>
 
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 
-        <ul id="menu" class="nav-links">
-            <li><a href="#projects">Projets</a></li>
-            <li><a href="#skills">Compétences</a></li>
-            <li><a href="#parcours">Parcours</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
+            <ul id="menu" class="nav-links">
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main>
 
@@ -43,8 +43,8 @@
                 <div class="actions">
                     <a href="#projects" class="btn">Voir mes projets</a>
                     <a href="#contact" class="btn btn-outline">Me contacter</a>
-                                            <a href="assets/cv.pdf" class="btn btn-outline" download>Télécharger mon CV</a>
-                                    </div>
+                    <a href="assets/cv.pdf" class="btn btn-outline" download>Télécharger mon CV</a>
+                </div>
             </div>
 
             <div class="hero-visual">
@@ -58,39 +58,55 @@
                 <h2>Mes projets</h2>
 
                 <div class="projects-grid">
-                                            <article class="project">
-                            <div class="project-shot">
-                                                                    <img src="images/trackmood.png" alt="Interface de TrackMood Pro" loading="lazy">
-                                                            </div>
 
-                            <div class="project-info">
-                                <h3>TrackMood Pro</h3>
-                                <p class="project-type">Application web (en cours)</p>
-                                <p>Une application pour suivre son humeur, ses habitudes et sa productivité au quotidien. On y suit ses objectifs et on analyse son évolution avec des statistiques interactives.</p>
+                    <!-- Pour ajouter un projet : copiez un bloc <article> et changez son contenu. -->
+                    <article class="project">
+                        <div class="project-shot">
+                            <span aria-hidden="true">TrackMood Pro</span>
+                            <img src="images/trackmood.png" alt="Interface de TrackMood Pro" loading="lazy" onerror="this.remove()">
+                        </div>
 
-                                <div class="project-bottom">
-                                    <p class="project-techs">HTML, CSS, JavaScript, PHP, MySQL, Chart.js</p>
+                        <div class="project-info">
+                            <h3>TrackMood Pro</h3>
+                            <p class="project-type">Application web (en cours)</p>
+                            <p>Une application pour suivre son humeur, ses habitudes et sa productivité au quotidien. On y suit ses objectifs et on analyse son évolution avec des statistiques interactives.</p>
 
-                                                                    </div>
+                            <div class="project-bottom">
+                                <p class="project-techs">HTML, CSS, JavaScript, PHP, MySQL, Chart.js</p>
+                                <!-- Liens : enlevez ce commentaire et mettez les vraies adresses.
+                                <div class="project-links">
+                                    <a href="LIEN_DU_SITE" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                                    <a href="LIEN_DU_CODE" target="_blank" rel="noopener noreferrer">Voir le code</a>
+                                </div>
+                                -->
                             </div>
-                        </article>
-                                            <article class="project">
-                            <div class="project-shot">
-                                                                    <img src="images/causivue.png" alt="Interface de CausiVue" loading="lazy">
-                                                            </div>
+                        </div>
+                    </article>
 
-                            <div class="project-info">
-                                <h3>CausiVue</h3>
-                                <p class="project-type">Projet de fin d&#039;études (en cours)</p>
-                                <p>Une application de gestion et de suivi de projets : on y gère les tâches et on identifie les problèmes, leurs causes et leurs impacts.</p>
+                    <article class="project">
+                        <div class="project-shot">
+                            <span aria-hidden="true">CausiVue</span>
+                            <img src="images/causivue.png" alt="Interface de CausiVue" loading="lazy" onerror="this.remove()">
+                        </div>
 
-                                <div class="project-bottom">
-                                    <p class="project-techs">HTML, CSS, PHP, MySQL</p>
+                        <div class="project-info">
+                            <h3>CausiVue</h3>
+                            <p class="project-type">Projet de fin d'études (en cours)</p>
+                            <p>Une application de gestion et de suivi de projets : on y gère les tâches et on identifie les problèmes, leurs causes et leurs impacts.</p>
 
-                                                                    </div>
+                            <div class="project-bottom">
+                                <p class="project-techs">HTML, CSS, PHP, MySQL</p>
+                                <!-- Liens : enlevez ce commentaire et mettez les vraies adresses.
+                                <div class="project-links">
+                                    <a href="LIEN_DU_SITE" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                                    <a href="LIEN_DU_CODE" target="_blank" rel="noopener noreferrer">Voir le code</a>
+                                </div>
+                                -->
                             </div>
-                        </article>
-                                    </div>
+                        </div>
+                    </article>
+
+                </div>
             </div>
         </section>
 
@@ -147,24 +163,25 @@
                 <p class="lead">Je suis basée à Tanger. Pour un projet ou une opportunité, écrivez-moi.</p>
 
                 <div class="actions">
-                                            <a href="mailto:siham.rahmouni.dev@gmail.com" class="btn">M’envoyer un email</a>
-                                                                <a href="https://www.linkedin.com/in/siham-rahmouni-a7b414342/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                                                                <a href="https://github.com/sihamrahmounidev-maker" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                                    </div>
+                    <a href="mailto:siham.rahmouni.dev@gmail.com" class="btn">M’envoyer un email</a>
+                    <a href="https://www.linkedin.com/in/siham-rahmouni-a7b414342/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/sihamrahmounidev-maker" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
 
-                                    <p class="contact-email">siham.rahmouni.dev@gmail.com</p>
-                            </div>
+                <p class="contact-email">siham.rahmouni.dev@gmail.com</p>
+            </div>
         </section>
 
     </main>
 
     <footer class="footer">
-    <div class="container">
-        <p>&copy; 2026 Siham Rahmouni</p>
-        <a href="#accueil">Retour en haut</a>
-    </div>
-</footer>
+        <div class="container">
+            <p>&copy; <span id="annee">2026</span> Siham Rahmouni</p>
+            <a href="#accueil">Retour en haut</a>
+        </div>
+    </footer>
 
+    <script>document.getElementById("annee").textContent = new Date().getFullYear();</script>
     <script src="js/script.js"></script>
     <script src="js/animations.js"></script>
 </body>
