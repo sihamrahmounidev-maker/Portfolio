@@ -1,0 +1,182 @@
+:root {
+    --nuit: #151d30;
+    --nuit-clair: #1b253a;
+    --ligne: #303a50;
+    --texte: #f1eff7;
+    --gris: #a9b7d0;
+    --lavande: #c5b6e3;
+    --titre: "Bricolage Grotesque", "Segoe UI", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+    font-family: "Figtree", "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    background: var(--nuit);
+    color: var(--texte);
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--lavande); }
+:focus-visible { outline: 2px solid var(--lavande); outline-offset: 4px; }
+
+h1, h2, h3 { font-family: var(--titre); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 48px; }
+h3 { font-size: 2rem; margin-bottom: 16px; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* Navigation */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nuit);
+    border-bottom: 1px solid var(--ligne);
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; min-height: 72px; }
+.logo { font: 700 1.75rem var(--titre); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--gris); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav-links a:hover { color: var(--texte); }
+.nav-links a[aria-current] { color: var(--texte); border-color: var(--lavande); }
+.menu-btn { display: none; }
+
+/* Accueil : la lune dépasse du cadre */
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100svh - 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 48px;
+    padding: 40px max(20px, (100% - 1120px) / 2) 0;
+}
+.hero-content { position: relative; z-index: 1; }
+/* la photo détourée est posée sur le bas de la section, la lune derrière elle */
+.hero-content { padding-bottom: 40px; }
+.hero-visual { position: relative; align-self: end; width: clamp(280px, 33vw, 440px); }
+.hero-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* le bas se fond dans la page */
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.hero h1 { font-size: clamp(3.2rem, 10vw, 8rem); line-height: 0.95; margin-bottom: 32px; }
+.hero-role { font: 500 clamp(1.3rem, 2.5vw, 1.75rem)/1.35 var(--titre); color: var(--lavande); max-width: 20ch; margin-bottom: 16px; }
+.hero-text { color: var(--gris); max-width: 42ch; margin-bottom: 36px; }
+
+.hero-moon {
+    position: absolute;
+    width: 112%;
+    aspect-ratio: 1;
+    left: -6%;
+    top: -2%;
+    border-radius: 50%;
+    /* le dégradé reste visible si moon.jpg est absent */
+    background:
+        url("../images/moon.jpg") center / cover,
+        radial-gradient(circle at 35% 35%, #d9d6e6, #7c829b 60%, #2b3450);
+    filter: grayscale(100%);
+    opacity: 0.45; /* augmente pour une lune plus visible */
+    box-shadow: 0 0 100px rgba(197, 182, 227, 0.5);
+}
+
+/* Boutons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--lavande);
+    border-radius: 8px;
+    background: var(--lavande);
+    color: var(--nuit);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--texte); }
+.btn-outline { background: var(--nuit); color: var(--texte); }
+.btn-outline:hover { color: var(--nuit); }
+
+/* Sections */
+.section { padding: 112px 0; }
+.section-alt { background: var(--nuit-clair); }
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+.lead { font-size: 1.35rem; line-height: 1.6; max-width: 48ch; margin-bottom: 36px; }
+
+/* Projets : des cartes de même taille, alignées */
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.project { display: flex; flex-direction: column; background: var(--nuit-clair); border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; }
+.project-shot { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: var(--ligne); }
+.project-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.project-shot span { font: 700 1.5rem var(--titre); color: var(--gris); }
+.project-info { display: flex; flex-direction: column; flex: 1; padding: 28px; }
+.project-info h3 { font-size: 1.6rem; margin-bottom: 4px; }
+.project-info p { color: var(--gris); }
+.project-info .project-type { color: var(--lavande); font-size: 0.95rem; margin-bottom: 16px; }
+.project-bottom { margin-top: auto; padding-top: 24px; }
+.project-info .project-techs { border-top: 1px solid var(--ligne); padding-top: 16px; font-size: 0.95rem; color: var(--texte); }
+.project-links { display: flex; gap: 24px; margin-top: 16px; font-weight: 600; }
+
+/* Listes (compétences, parcours) */
+.rows > div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--ligne); }
+.rows > div:last-child { border-bottom: 1px solid var(--ligne); }
+.rows dt { color: var(--lavande); font-weight: 600; }
+
+.sous-titre { font-size: 1.4rem; }
+.rows + .sous-titre { margin-top: 56px; }
+.rows dd span { display: block; color: var(--gris); }
+
+.contact-email { color: var(--gris); margin-top: 20px; user-select: all; }
+
+/* Pied de page */
+.footer { padding: 32px 0; border-top: 1px solid var(--ligne); color: var(--gris); font-size: 0.95rem; }
+.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Mobile et tablette */
+@media (max-width: 800px) {
+    .js .menu-btn {
+        display: block;
+        background: none;
+        color: var(--texte);
+        border: 1px solid var(--ligne);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font: inherit;
+        cursor: pointer;
+    }
+    .nav-links { width: 100%; flex-wrap: wrap; gap: 16px; padding-bottom: 12px; }
+    .js .nav-links { display: none; flex-direction: column; gap: 8px; }
+    .js .nav-links.open { display: flex; }
+
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 32px; }
+    .hero-visual { order: -1; width: min(300px, 80vw); justify-self: center; align-self: center; }
+
+    .section { padding: 72px 0; }
+    .split, .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .rows > div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+}
+
+/* Grand écran : l'accueil tient dans la hauteur, photo remontée, grande lune sur le côté */
+@media (min-width: 801px) {
+    .hero { padding-top: 24px; padding-bottom: 24px; }
+    .hero h1 { font-size: clamp(3.2rem, min(9vw, 15vh), 8rem); margin-bottom: 24px; }
+    .hero-content { padding-bottom: 0; }
+    .hero-visual { align-self: center; width: min(33vw, 440px, (100svh - 140px) * 0.8); min-width: 280px; }
+    .hero-moon { width: 150%; left: 8%; top: -18%; }
+}
